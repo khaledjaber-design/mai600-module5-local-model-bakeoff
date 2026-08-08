@@ -1,0 +1,3 @@
+Model,Average_Response_Time_Seconds,Average_Tokens_Per_Second,Average_Generated_Tokens,Accuracy,Helpfulness,Format,Completeness,Grounding,Clarity,Speed,Overall Quality Average
+llama3.2:3b,65.8,3.04,171.0,3.0,3.0,3.83,3.5,3.0,4.33,3.67,3.48
+qwen2.5:3b,73.21,3.18,201.67,3.0,3.67,3.67,4.0,2.83,4.0,3.17,3.48

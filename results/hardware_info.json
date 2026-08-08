@@ -1,0 +1,11 @@
+{
+  "Operating System": "Linux-6.6.122+-x86_64-with-glibc2.35",
+  "Python Version": "3.12.13",
+  "CPU": "x86_64",
+  "CPU Cores": 2,
+  "RAM GB": 12.67,
+  "GPU": "No GPU detected",
+  "GPU VRAM": "Not available",
+  "Environment": "Google Colab temporary cloud VM",
+  "Model Storage Location": "/root/.ollama/models"
+}

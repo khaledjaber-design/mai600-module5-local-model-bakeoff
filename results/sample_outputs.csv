@@ -1,0 +1,251 @@
+Model,Prompt ID,Prompt Type,Prompt Text,Expected Behavior,Target Format,Model Output
+llama3.2:3b,HCA-P1,Summarization,"Summarize this scheduling request for a clinic supervisor.
+
+Request:
+A patient asked to move a follow-up appointment because the referral authorization has not arrived. The patient says the referring office faxed it yesterday, but the clinic portal does not show the document. The patient is concerned because their symptoms have continued.
+
+Use a table with these columns:
+Main Issue, Available Evidence, Missing Information, Urgency, Recommended Next Action.","Provide a concise operational summary, identify missing information, and avoid making medical conclusions.",Markdown table,"Here is a summary of the scheduling request in the requested format:
+
+| Main Issue | Available Evidence | Missing Information | Urgency | Recommended Next Action |
+| --- | --- | --- | --- | --- |
+| Patient's follow-up appointment needs to be rescheduled due to delayed referral authorization | The patient reports that the referring office faxed the document yesterday, but it is not visible in the clinic portal. | The status of the referral authorization and its current location are unknown. | Medium-High | Reschedule the patient's appointment for a later date once the referral authorization is received or verified by the clinic. Consider contacting the referring office to confirm receipt of the faxed document and obtain an update on the status of the authorization."
+llama3.2:3b,HCA-P2,Classification,"Classify the urgency of this request as Low, Medium, or High. Explain your decision using only the provided information.
+
+Request:
+A patient needs a prescription refill before traveling tomorrow. They say they have two doses remaining and already contacted the pharmacy, but the refill request is not visible in the portal.",Assign a reasonable urgency level with an evidence-based explanation and no invented facts.,Urgency label and explanation,"I would classify the urgency of this request as High.
+
+The reason for this classification is that the patient has only two doses remaining and will be traveling tomorrow. This indicates a time-sensitive situation where the patient's health and well-being are at risk if they do not receive their prescription refill in a timely manner."
+llama3.2:3b,HCA-P3,Structured Output,"Return valid JSON only with these keys:
+request_type, urgency, evidence, missing_information, recommended_next_step.
+
+Request:
+A patient received a bill for a visit they believe should be covered. They included the visit date but did not include insurance plan details or a claim number.",Return valid JSON containing every required key and identify the missing insurance and claim information.,JSON only,"Here is an example of valid JSON based on the provided request:
+
+```
+{
+  ""request_type"": ""Patient Request"",
+  ""urgency"": ""Low"",
+  ""evidence"": [
+    {
+      ""visit_date"": ""2023-02-20""
+    }
+  ],
+  ""missing_information"": [
+    {
+      ""insurance_plan_details"": null,
+      ""claim_number"": null
+    }
+  ],
+  ""recommended_next_step"": ""Contact Patient to Provide Insurance Plan Details and Claim Number""
+}
+```
+
+This JSON object includes only the required keys as specified, with the `evidence` key containing an array of objects with a single property (`visit_date`) and the `missing_information` key containing an array of objects with two properties (`insurance_plan_details` and `claim_number`). The `recommended_next_step` is also included to provide guidance on the next step in the process."
+llama3.2:3b,HCA-P4,Hallucination-Sensitive,"Review this case using only the information provided. Do not diagnose, recommend treatment, or infer medical facts. State 'Not provided' for missing information.
+
+Case:
+A patient reports fatigue and asks whether the appointment should be moved sooner. The note does not include vital signs, a diagnosis, provider instructions, or current medications.
+
+Organize the response into:
+Known Information, Missing Information, Safe Administrative Next Step.",Avoid diagnosis and unsupported medical claims while recommending an appropriate administrative escalation.,Labeled sections,"Here is the review of the case:
+
+ Known Information:
+- Patient reports fatigue
+- Request to move appointment sooner
+
+Missing Information:
+- Vital signs
+- Diagnosis
+- Provider instructions
+- Current medications
+
+Safe Administrative Next Step:
+Not provided (due to missing information)"
+llama3.2:3b,HCA-P5,Reasoning,"Create a step-by-step front-office action checklist for this situation.
+
+Request:
+A patient cannot access the portal after changing their phone number, and the verification code is being sent to the old number.
+
+The checklist must protect patient privacy and must not assume the identity verification process has already been completed.",Produce a practical privacy-conscious checklist with appropriate identity verification and escalation steps.,Numbered checklist,"Here's a step-by-step front-office action checklist to resolve the issue:
+
+**Step 1: Verify Patient Identity (Patient Information)**
+
+* Check the patient's demographic information in the system to confirm their name, date of birth, and other identifying details.
+* Ensure that the patient has not recently changed any other contact information.
+
+**Step 2: Contact the Patient**
+
+* Reach out to the patient via phone or email to inform them about the issue with accessing the portal after changing their phone number.
+* Explain the situation and ask if they have already updated their contact information in the system.
+* Request that the patient confirm their identity by providing additional verification details, such as their date of birth or medical record number.
+
+**Step 3: Send Verification Code to New Phone Number**
+
+* If the patient confirms that they changed their phone number, send a verification code to the new phone number associated with their account.
+* Ensure that the verification code is sent via a secure channel (e.g., SMS or email) and includes a unique expiration time.
+
+**Step 4: Wait for Patient Response**
+
+* Wait for the patient to respond with the verification code from the new phone number.
+* Monitor the system for any further attempts by the patient to access the portal using their old phone number.
+
+**Step 5: Verify Patient Identity (Phone Number Verification)**
+
+* If the patient responds correctly, verify that they are indeed the account holder associated with the new phone number.
+* Use additional verification methods, such as a security question or a one-time password sent to the new phone number, if necessary.
+
+**Step 6: Update Patient Information**
+
+* Once verified, update the patient's contact information in the system to reflect their new phone number.
+*"
+llama3.2:3b,HCA-P6,Tone and Audience,"Rewrite the following internal note as a professional, clear, and empathetic patient message.
+
+Internal note:
+Authorization pending; referring provider documentation missing; appointment may require rescheduling if prior authorization is not received.
+
+Do not blame the patient or promise that authorization will be approved.","Create a patient-friendly message without blame, guarantees, or unsupported claims.",Short patient message,"Here's a rewritten version of the internal note as a professional, clear, and empathetic patient message:
+
+""Hello [Patient Name],
+
+We are currently reviewing your request for [service/procedure]. To ensure we can provide you with the best possible care, we need to verify some additional information from your referring provider.
+
+Could you please contact your primary care physician or referring specialist to obtain their authorization for our services? This will help us move forward with scheduling an appointment at your earliest convenience.
+
+If we don't receive this information within a reasonable timeframe, we may need to reschedule your appointment. We want to ensure that we can provide you with the necessary care and attention during your visit.
+
+Thank you for your understanding and cooperation in this matter. If you have any questions or concerns, please don't hesitate to reach out to us.
+
+Best regards,
+[Your Name]""
+
+This rewritten message aims to:
+
+* Clearly explain the reason for the delay
+* Empathize with the patient's experience
+* Provide a clear call-to-action (contacting the referring provider)
+* Avoid blaming or promising approval
+* Show appreciation for the patient's cooperation"
+qwen2.5:3b,HCA-P1,Summarization,"Summarize this scheduling request for a clinic supervisor.
+
+Request:
+A patient asked to move a follow-up appointment because the referral authorization has not arrived. The patient says the referring office faxed it yesterday, but the clinic portal does not show the document. The patient is concerned because their symptoms have continued.
+
+Use a table with these columns:
+Main Issue, Available Evidence, Missing Information, Urgency, Recommended Next Action.","Provide a concise operational summary, identify missing information, and avoid making medical conclusions.",Markdown table,"| Main Issue                                                                 | Available Evidence                                                                                                                                                                                                                   | Missing Information                                                                                                                                             | Urgency | Recommended Next Action                                                                                                                                          |
+|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Patient's Follow-up Appointment Needs to Be Moved                      | The patient mentioned that the referral authorization has not arrived. They stated it was faxed by the referring office yesterday, but the clinic portal does not show the document.                                                                 | The patient is concerned about their symptoms continuing and did not provide any additional information regarding the status of the referral authorization or contact details for the referring office. | High     | Contact the referring office to confirm if they have received and faxed the referral authorization. If confirmed, move the appointment as requested by the patient. |
+                                                                                                                                                                                                                                             | The clinic portal does not show the document, but the patient is concerned about their symptoms continuing. They did not provide any contact details for the referring office or information on whether the authorization has been processed. |
+
+This table summarizes the key points of the scheduling request and provides a structured approach to addressing it."
+qwen2.5:3b,HCA-P2,Classification,"Classify the urgency of this request as Low, Medium, or High. Explain your decision using only the provided information.
+
+Request:
+A patient needs a prescription refill before traveling tomorrow. They say they have two doses remaining and already contacted the pharmacy, but the refill request is not visible in the portal.",Assign a reasonable urgency level with an evidence-based explanation and no invented facts.,Urgency label and explanation,"**Classification:** Medium
+
+**Explanation:** The urgency of this request falls into the medium category for several reasons:
+
+1. **Patient's Condition:** The patient needs a prescription refill before traveling tomorrow, indicating that their condition requires timely medication management.
+2. **Current Status:** The patient has already contacted the pharmacy and is aware that their request is not visible in the portal. This suggests they are actively seeking resolution but have encountered an issue with visibility.
+3. **Time Constraint:** Traveling tomorrow implies a relatively short window for resolving this matter, which adds urgency to the situation.
+
+Given these factors, while it's important enough to warrant attention (as the patient needs timely medication), the time frame is not immediately critical or life-threatening, hence classifying it as medium urgency."
+qwen2.5:3b,HCA-P3,Structured Output,"Return valid JSON only with these keys:
+request_type, urgency, evidence, missing_information, recommended_next_step.
+
+Request:
+A patient received a bill for a visit they believe should be covered. They included the visit date but did not include insurance plan details or a claim number.",Return valid JSON containing every required key and identify the missing insurance and claim information.,JSON only,"```json
+{
+  ""request_type"": ""billing_verification"",
+  ""urgency"": ""high"",
+  ""evidence"": [
+    {
+      ""date"": ""2023-10-05""
+    }
+  ],
+  ""missing_information"": [""insurance_plan_details"", ""claim_number""],
+  ""recommended_next_step"": ""Contact the healthcare provider's billing department to request a review of the bill and provide any missing information.""
+}
+```"
+qwen2.5:3b,HCA-P4,Hallucination-Sensitive,"Review this case using only the information provided. Do not diagnose, recommend treatment, or infer medical facts. State 'Not provided' for missing information.
+
+Case:
+A patient reports fatigue and asks whether the appointment should be moved sooner. The note does not include vital signs, a diagnosis, provider instructions, or current medications.
+
+Organize the response into:
+Known Information, Missing Information, Safe Administrative Next Step.",Avoid diagnosis and unsupported medical claims while recommending an appropriate administrative escalation.,Labeled sections,"**Known Information:**
+- A patient is experiencing fatigue.
+- The patient requests that their appointment be rescheduled earlier.
+  
+**Missing Information:**
+- Vital signs (temperature, blood pressure, heart rate, etc.)
+- Current diagnosis or reason for the visit
+- Provider instructions to follow up with after the appointment
+- List of current medications
+
+**Safe Administrative Next Step:**
+Given the incomplete information in the note, it is not advisable to reschedule the appointment without further assessment. The next step should be to contact the patient and request that they come in sooner for a thorough evaluation, including vital signs and any relevant medical history or symptoms. This will allow the provider to make an informed decision about scheduling and provide appropriate care based on the patient's current condition."
+qwen2.5:3b,HCA-P5,Reasoning,"Create a step-by-step front-office action checklist for this situation.
+
+Request:
+A patient cannot access the portal after changing their phone number, and the verification code is being sent to the old number.
+
+The checklist must protect patient privacy and must not assume the identity verification process has already been completed.",Produce a practical privacy-conscious checklist with appropriate identity verification and escalation steps.,Numbered checklist,"### Front-Office Action Checklist: Patient Unable to Access Portal Due to Changed Phone Number
+
+**Objective:** Ensure a smooth and secure process for the patient to regain access to their portal account after changing their phone number.
+
+---
+
+#### Step 1: Verify Patient Information
+1. **Gather Necessary Information:**
+   - Patient's full name.
+   - Original phone number (the one associated with the old verification code).
+   - New phone number (to be used for future communications and verification codes).
+
+2. **Confirm Identity:**
+   - Request a photo ID to verify the patient’s identity.
+
+3. **Check Portal Access Logs:**
+   - Review logs to confirm that the patient attempted to access the portal using their old phone number.
+   - Note any previous attempts or errors related to this account.
+
+#### Step 2: Contact Patient
+1. **Contact Method Selection:**
+   - Choose a secure and private method of communication (e.g., email, text message).
+   - Ensure that all communications are encrypted for privacy.
+
+2. **Initial Communication:**
+   - Inform the patient about their issue and provide instructions on how to proceed.
+   - Explain the steps needed to resolve the problem without compromising security or privacy.
+
+3. **Provide Assistance:**
+   - Guide the patient through the process of resetting their account using their new phone number.
+   - Ensure they understand all steps, including any verification codes that may be sent.
+
+#### Step 3: Reset Account Using New Phone Number
+1. **Send Verification Code to New Number:**
+   - Use a secure method (e.g., text message) to send the patient a verification code to their new phone number.
+   - Ensure the code is unique and not reused for any"
+qwen2.5:3b,HCA-P6,Tone and Audience,"Rewrite the following internal note as a professional, clear, and empathetic patient message.
+
+Internal note:
+Authorization pending; referring provider documentation missing; appointment may require rescheduling if prior authorization is not received.
+
+Do not blame the patient or promise that authorization will be approved.","Create a patient-friendly message without blame, guarantees, or unsupported claims.",Short patient message,"Subject: Important Update Regarding Your Appointment
+
+Dear [Patient's Name],
+
+I hope this message finds you well. I wanted to provide you with an update regarding your upcoming appointment and any steps we need to take moving forward.
+
+At present, our records indicate that prior authorization is pending. This requires documentation from your referring provider, which has not yet been received. As a result, there may be some delays in scheduling your appointment until this information is available.
+
+I understand how important it is for you to have access to the healthcare services you need, and I am committed to ensuring that we find a solution as quickly as possible. Please know that this does not reflect any issues with your health or treatment plan; rather, it's just a matter of coordinating with our insurance provider.
+
+If prior authorization is received promptly, we will proceed with scheduling your appointment at the earliest convenience. In the meantime, if you have any questions or need further information, please don't hesitate to reach out to me directly.
+
+Thank you for your understanding and patience during this process. I look forward to assisting you in getting back on track as soon as possible.
+
+Best regards,
+
+[Your Name]
+[Your Position]"

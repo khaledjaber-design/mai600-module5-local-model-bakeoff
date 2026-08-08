@@ -1,0 +1,4 @@
+Deployment Option,Strengths,Weaknesses,Recommended Use
+Llama 3.2 3B on the tested CPU-only environment,"Lower average response time, stronger format adherence, slightly better grounding","Slow CPU inference, hallucinated a visit date, unsafe identity-verification guidance",Low-risk drafts with mandatory human review
+Qwen 2.5 3B on the tested CPU-only environment,"Slightly higher token throughput, stronger helpfulness and completeness","More verbose, longer average completion time, hallucinated a visit date",Detailed drafts with mandatory human review
+Hosted API model,"Potentially stronger instruction following, reasoning, and response speed","Usage cost, internet dependency, and additional data-governance requirements",Approved workflows requiring higher capability and reliability

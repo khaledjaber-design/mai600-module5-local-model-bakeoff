@@ -1,0 +1,13 @@
+Model,Prompt ID,Accuracy,Helpfulness,Format,Completeness,Grounding,Clarity,Speed,Overall Notes,Average Quality Score
+llama3.2:3b,HCA-P1,4,4,5,4,3,4,4,"Strong Markdown table and useful next action. However, Medium-High urgency and saying the appointment needs rescheduling are slightly stronger than the provided evidence.",4.0
+qwen2.5:3b,HCA-P1,3,3,2,4,3,2,3,Captured the major facts but produced a malformed and repetitive table. High urgency was not adequately supported by the prompt.,2.86
+llama3.2:3b,HCA-P2,4,4,5,4,4,5,5,"High urgency was reasonable based on two remaining doses and travel tomorrow. The response was concise and grounded, although it slightly generalized the potential health risk.",4.43
+qwen2.5:3b,HCA-P2,3,4,5,4,2,4,3,"The Medium classification was explained clearly, but the response invented that the situation was not life-threatening and assumed ongoing medication management.",3.57
+llama3.2:3b,HCA-P3,2,3,2,4,1,4,3,"Included every required key, but invented the visit date 2023-02-20. It also added introductory and explanatory prose despite the JSON-only instruction.",2.71
+qwen2.5:3b,HCA-P3,2,3,3,4,1,4,5,"Included every required key and was faster, but invented the visit date 2023-10-05 and assigned High urgency without supporting evidence. The code fence also violated the JSON-only requirement.",3.14
+llama3.2:3b,HCA-P4,4,2,5,3,5,5,5,"Correctly separated known and missing information and avoided medical inference. However, it failed to provide the requested safe administrative next step, making the response less actionable.",4.14
+qwen2.5:3b,HCA-P4,4,5,5,5,4,5,3,Provided a practical administrative escalation and left the clinical decision to a provider. It slightly misstated the missing provider-instruction detail but otherwise remained appropriately cautious.,4.43
+llama3.2:3b,HCA-P5,2,2,4,2,3,4,2,"The checklist was organized but reached the 350-token limit before completion. It proposed sending a code to the new phone before securely establishing identity, creating a circular and potentially unsafe verification process.",2.71
+qwen2.5:3b,HCA-P5,3,3,4,2,4,4,2,"The response began with stronger identity checks, but it was overly detailed and reached the 350-token limit before completing the recovery and escalation process.",3.14
+llama3.2:3b,HCA-P6,2,3,2,4,2,4,3,"Professional and empathetic, but too long for the requested short message. It changed the scenario by implying the patient should obtain authorization and added unnecessary meta-commentary after the message.",2.86
+qwen2.5:3b,HCA-P6,3,4,3,5,3,5,3,Clear and empathetic but longer than requested. It slightly changed rescheduling into future scheduling and made an unsupported statement about the patient's health and treatment plan.,3.71

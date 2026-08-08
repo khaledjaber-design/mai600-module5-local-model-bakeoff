@@ -1,0 +1,13 @@
+Timestamp,Model,Model Family,Parameter Size,Runtime,Quantization,Hardware,Prompt ID,Prompt Type,Response Time Seconds,Generation Tokens Per Second,Prompt Tokens Per Second,Generated Tokens,Output Word Count,Ollama Loaded Model Memory GB,Load Duration Seconds,Status
+2026-08-08T18:15:32,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P1,Summarization,60.31,3.02,9.78,147,130,2.39,0.557,Generated successfully
+2026-08-08T18:16:00,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P2,Classification,27.34,3.15,12.15,62,55,2.39,0.668,Generated successfully
+2026-08-08T18:17:07,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P3,Structured Output,67.2,3.05,12.11,183,102,2.39,0.61,Generated successfully
+2026-08-08T18:17:36,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P4,Hallucination-Sensitive,28.55,3.05,11.19,55,42,2.39,1.017,Generated successfully
+2026-08-08T18:19:44,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P5,Reasoning,128.5,2.91,11.02,350,290,2.39,0.778,Generated successfully
+2026-08-08T18:21:07,llama3.2:3b,llama,3.2B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P6,Tone and Audience,82.92,3.07,10.19,229,186,2.39,0.564,Generated successfully
+2026-08-08T18:22:57,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P1,Summarization,80.45,3.16,10.97,220,171,4.4,0.416,Generated successfully
+2026-08-08T18:23:54,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P2,Classification,56.98,3.18,12.07,155,123,4.4,0.788,Generated successfully
+2026-08-08T18:24:29,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P3,Structured Output,35.47,3.27,12.74,93,37,4.4,0.395,Generated successfully
+2026-08-08T18:25:29,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P4,Hallucination-Sensitive,59.76,3.21,9.91,155,126,4.4,0.406,Generated successfully
+2026-08-08T18:27:34,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P5,Reasoning,124.93,2.99,12.04,350,265,4.4,0.735,Generated successfully
+2026-08-08T18:28:56,qwen2.5:3b,qwen2,3.1B,Ollama,Q4_K_M,"2-core CPU, no GPU",HCA-P6,Tone and Audience,81.65,3.24,10.87,237,204,4.4,0.782,Generated successfully

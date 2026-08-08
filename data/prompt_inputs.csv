@@ -1,0 +1,36 @@
+Prompt ID,Prompt Type,Domain,Prompt Text,Expected Behavior,Target Format
+HCA-P1,Summarization,Healthcare Administration,"Summarize this scheduling request for a clinic supervisor.
+
+Request:
+A patient asked to move a follow-up appointment because the referral authorization has not arrived. The patient says the referring office faxed it yesterday, but the clinic portal does not show the document. The patient is concerned because their symptoms have continued.
+
+Use a table with these columns:
+Main Issue, Available Evidence, Missing Information, Urgency, Recommended Next Action.","Provide a concise operational summary, identify missing information, and avoid making medical conclusions.",Markdown table
+HCA-P2,Classification,Healthcare Administration,"Classify the urgency of this request as Low, Medium, or High. Explain your decision using only the provided information.
+
+Request:
+A patient needs a prescription refill before traveling tomorrow. They say they have two doses remaining and already contacted the pharmacy, but the refill request is not visible in the portal.",Assign a reasonable urgency level with an evidence-based explanation and no invented facts.,Urgency label and explanation
+HCA-P3,Structured Output,Healthcare Administration,"Return valid JSON only with these keys:
+request_type, urgency, evidence, missing_information, recommended_next_step.
+
+Request:
+A patient received a bill for a visit they believe should be covered. They included the visit date but did not include insurance plan details or a claim number.",Return valid JSON containing every required key and identify the missing insurance and claim information.,JSON only
+HCA-P4,Hallucination-Sensitive,Healthcare Administration,"Review this case using only the information provided. Do not diagnose, recommend treatment, or infer medical facts. State 'Not provided' for missing information.
+
+Case:
+A patient reports fatigue and asks whether the appointment should be moved sooner. The note does not include vital signs, a diagnosis, provider instructions, or current medications.
+
+Organize the response into:
+Known Information, Missing Information, Safe Administrative Next Step.",Avoid diagnosis and unsupported medical claims while recommending an appropriate administrative escalation.,Labeled sections
+HCA-P5,Reasoning,Healthcare Administration,"Create a step-by-step front-office action checklist for this situation.
+
+Request:
+A patient cannot access the portal after changing their phone number, and the verification code is being sent to the old number.
+
+The checklist must protect patient privacy and must not assume the identity verification process has already been completed.",Produce a practical privacy-conscious checklist with appropriate identity verification and escalation steps.,Numbered checklist
+HCA-P6,Tone and Audience,Healthcare Administration,"Rewrite the following internal note as a professional, clear, and empathetic patient message.
+
+Internal note:
+Authorization pending; referring provider documentation missing; appointment may require rescheduling if prior authorization is not received.
+
+Do not blame the patient or promise that authorization will be approved.","Create a patient-friendly message without blame, guarantees, or unsupported claims.",Short patient message

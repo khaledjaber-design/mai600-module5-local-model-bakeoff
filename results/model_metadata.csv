@@ -1,0 +1,3 @@
+Model Name,Model Family,Parameter Size,Quantization,File Size GB,Runtime,Execution Hardware
+qwen2.5:3b,qwen2,3.1B,Q4_K_M,1.8,Ollama,CPU only
+llama3.2:3b,llama,3.2B,Q4_K_M,1.88,Ollama,CPU only
